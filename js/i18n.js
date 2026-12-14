@@ -13,7 +13,7 @@ export const STRINGS = {
   EN: {
     title: "Rīga: a place, a moment",
     tag: "A shared gallery of places in Rīga that matter to the people who live here. Add yours with one photo and a few words.",
-    nav_gallery: "Gallery", nav_add: "Add a memory", nav_eval: "Give feedback",
+    nav_gallery: "Gallery", nav_add: "Add a memory", nav_eval: "Rate this gallery",
     view_map: "Map", view_grid: "Grid", loading: "Loading…",
     empty: "No memories yet. Be the first to add one.",
     add_h: "Add your place",
@@ -50,7 +50,7 @@ export const STRINGS = {
   LV: {
     title: "Rīga: vieta, brīdis",
     tag: "Kopīga galerija ar vietām Rīgā, kas ir svarīgas tās iedzīvotājiem. Pievieno savu ar vienu foto un dažiem vārdiem.",
-    nav_gallery: "Galerija", nav_add: "Pievienot atmiņu", nav_eval: "Sniegt atsauksmi",
+    nav_gallery: "Galerija", nav_add: "Pievienot atmiņu", nav_eval: "Novērtē galeriju",
     view_map: "Karte", view_grid: "Režģis", loading: "Ielādē…",
     empty: "Atmiņu vēl nav. Esi pirmais, kas pievieno.",
     add_h: "Pievieno savu vietu",
