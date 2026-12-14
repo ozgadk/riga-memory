@@ -1,0 +1,110 @@
+rules_version = '2';
+
+// Rīga: a place, a moment — Firestore security rules (own Firebase project).
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+
+    function isAdmin() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
+    function validNewMemory() {
+      let d = request.resource.data;
+      let photo = /databases/$(database)/documents/photos/$(request.resource.id);
+      return d.keys().hasOnly(['place', 'lat', 'lng', 'year', 'story', 'alt', 'nick', 'lang',
+                               'status', 'reportCount', 'hasPhoto', 'createdAt', 'uid'])
+        && d.keys().hasAll(['place', 'lat', 'lng', 'story', 'alt', 'lang', 'status',
+                            'reportCount', 'hasPhoto', 'createdAt', 'uid'])
+        && d.place is string && d.place.size() >= 1 && d.place.size() <= 80
+        && d.lat is number && d.lat >= 55.5 && d.lat <= 58.2
+        && d.lng is number && d.lng >= 20.5 && d.lng <= 28.5
+        && (!('year' in d) || (d.year is int && d.year >= 1850 && d.year <= 2030))
+        && d.story is string && d.story.size() >= 1 && d.story.size() <= 300
+        && d.alt is string && d.alt.size() >= 1 && d.alt.size() <= 200
+        && (!('nick' in d) || (d.nick is string && d.nick.size() <= 24))
+        && d.lang in ['EN', 'LV', 'RU', 'TR']
+        && d.status == 'pending'
+        && d.reportCount == 0
+        && d.hasPhoto == true && existsAfter(photo)
+        && d.createdAt == request.time
+        && d.uid == request.auth.uid
+        // written in the same batch as a rate-limit stamp (max 1 memory / 30 s)
+        && getAfter(/databases/$(database)/documents/rateLimits/$(request.auth.uid)).data.last == request.time;
+    }
+
+    function validReport(memoryId) {
+      let r = /databases/$(database)/documents/memories/$(memoryId)/reports/$(request.auth.uid);
+      return signedIn()
+        && resource.data.status == 'visible'
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['reportCount'])
+        && request.resource.data.reportCount == resource.data.reportCount + 1
+        && !exists(r) && existsAfter(r);
+    }
+
+    // Admin list: documents are created by hand in the console (doc id = admin's uid)
+    match /admins/{uid} {
+      allow read: if signedIn() && request.auth.uid == uid;
+      allow write: if false;
+    }
+
+    match /memories/{id} {
+      allow read: if resource.data.status == 'visible' || isAdmin();
+      allow create: if signedIn() && validNewMemory();
+      allow update: if isAdmin() || validReport(id);
+      allow delete: if isAdmin();
+
+      match /reports/{uid} {
+        allow create: if signedIn() && request.auth.uid == uid
+          && request.resource.data.keys().hasOnly(['createdAt'])
+          && request.resource.data.createdAt == request.time;
+        allow read, delete: if isAdmin();
+      }
+    }
+
+    // Photos live apart from memories so lists stay light; loaded one by one.
+    match /photos/{id} {
+      allow read: if isAdmin()
+        || get(/databases/$(database)/documents/memories/$(id)).data.status == 'visible';
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['data', 'createdAt', 'uid'])
+        && request.resource.data.data is string
+        && request.resource.data.data.size() <= 900000
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.uid == request.auth.uid
+        && getAfter(/databases/$(database)/documents/memories/$(id)).data.uid == request.auth.uid
+        && !exists(/databases/$(database)/documents/memories/$(id));
+      allow delete: if isAdmin();
+    }
+
+    // Anonymous feedback: one per device (doc id = uid), cannot be edited afterwards.
+    match /evals/{uid} {
+      allow create: if signedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['nav', 'clarity', 'visual', 'connect', 'comment',
+                                                 'viewed', 'lang', 'createdAt'])
+        && request.resource.data.keys().hasAll(['nav', 'clarity', 'visual', 'connect', 'viewed', 'lang', 'createdAt'])
+        && request.resource.data.nav is int && request.resource.data.nav >= 1 && request.resource.data.nav <= 5
+        && request.resource.data.clarity is int && request.resource.data.clarity >= 1 && request.resource.data.clarity <= 5
+        && request.resource.data.visual is int && request.resource.data.visual >= 1 && request.resource.data.visual <= 5
+        && request.resource.data.connect is int && request.resource.data.connect >= 1 && request.resource.data.connect <= 5
+        && request.resource.data.viewed is int && request.resource.data.viewed >= 0 && request.resource.data.viewed <= 500
+        && request.resource.data.lang in ['EN', 'LV', 'RU', 'TR']
+        && (!('comment' in request.resource.data)
+            || (request.resource.data.comment is string && request.resource.data.comment.size() <= 500))
+        && request.resource.data.createdAt == request.time;
+      allow read: if isAdmin() || (signedIn() && request.auth.uid == uid);
+      allow update: if false;
+      allow delete: if isAdmin();
+    }
+
+    match /rateLimits/{uid} {
+      allow read: if signedIn() && request.auth.uid == uid;
+      allow create, update: if signedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['last'])
+        && request.resource.data.last == request.time
+        && (resource == null || request.time > resource.data.last + duration.value(30, 's'));
+    }
+  }
+}

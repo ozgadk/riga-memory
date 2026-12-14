@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Admin · Rīga: a place, a moment</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .row2 { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: .5rem; }
+    .row2 button { min-height: 44px; padding: 0 1rem; border-radius: 10px; border: 2px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; }
+    .row2 .go { background: var(--ok); color: #fff; border-color: var(--ok); }
+    .row2 .no { background: var(--err); color: #fff; border-color: var(--err); }
+    .adm { background: var(--card); border: 2px solid var(--line); border-radius: 12px; padding: .8rem; margin: .8rem 0; }
+    .adm img { max-width: 100%; max-height: 240px; border-radius: 8px; }
+    table { border-collapse: collapse; width: 100%; background: var(--card); }
+    th, td { border: 1px solid var(--line); padding: .4rem .6rem; text-align: left; }
+  </style>
+</head>
+<body>
+  <header class="top"><h1>Admin</h1><p id="who" class="note"></p>
+    <div class="row2"><button id="login" type="button">Sign in with Google</button><button id="logout" type="button" hidden>Sign out</button></div>
+  </header>
+  <main id="main">
+    <p id="msg" class="err"></p>
+    <section id="panel" hidden>
+      <h2>Waiting for review (<span id="nPending">0</span>)</h2>
+      <div id="pending"></div>
+      <h2>Published (<span id="nVisible">0</span>)</h2>
+      <div id="visible"></div>
+      <h2>Feedback (n = <span id="nEval">0</span>)</h2>
+      <table id="stats"></table>
+      <div class="row2"><button id="csv" type="button">Download feedback CSV</button></div>
+      <h3>Comments</h3>
+      <ul id="comments"></ul>
+    </section>
+  </main>
+  <script type="module" src="js/admin.js"></script>
+</body>
+</html>
