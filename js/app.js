@@ -100,7 +100,8 @@ function applyText() {
   // langs
   const L = $("langs");
   L.innerHTML = "";
-  for (const l of LANGS) {
+  L.hidden = LANGS.length < 2;
+  for (const l of (LANGS.length < 2 ? [] : LANGS)) {
     const b = document.createElement("button");
     b.type = "button"; b.textContent = l;
     if (l === lang) { b.className = "on"; b.setAttribute("aria-current", "true"); }

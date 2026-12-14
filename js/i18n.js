@@ -1,13 +1,8 @@
-// UI strings: EN / LV / RU / TR. Latvian and Russian texts should be checked by a native speaker.
-export const LANGS = ["EN", "LV", "RU", "TR"];
+// UI strings (English only).
+export const LANGS = ["EN"];
 
-export function pickLang() {
-  const saved = localStorage.getItem("rm-lang");
-  if (saved && LANGS.includes(saved)) return saved;
-  const n = (navigator.language || "en").slice(0, 2).toUpperCase();
-  return LANGS.includes(n) ? n : "EN";
-}
-export const saveLang = (l) => { try { localStorage.setItem("rm-lang", l); } catch {} };
+export function pickLang() { return "EN"; }
+export const saveLang = () => {};
 
 export const STRINGS = {
   EN: {
@@ -46,116 +41,5 @@ export const STRINGS = {
     eval_err: "Please answer all four questions.",
     privacy: "Anonymous. No sign-up. Photos are shown only after review. Thesis study, Riga Technical University.",
     font_inc: "Larger text", font_dec: "Smaller text", contrast: "High contrast", lang: "Language"
-  },
-  LV: {
-    title: "Rīga: vieta, brīdis",
-    tag: "Kopīga galerija ar vietām Rīgā, kas ir svarīgas tās iedzīvotājiem. Pievieno savu ar vienu foto un dažiem vārdiem.",
-    nav_gallery: "Galerija", nav_add: "Pievienot atmiņu", nav_eval: "Sniegt atsauksmi",
-    view_map: "Karte", view_grid: "Režģis", loading: "Ielādē…",
-    empty: "Atmiņu vēl nav. Esi pirmais, kas pievieno.",
-    add_h: "Pievieno savu vietu",
-    add_intro: "Fotografē vietu, nevis cilvēkus. Pastāsti, kāpēc tā tev ir svarīga.",
-    f_photo: "Vietas foto", f_photo_help: "Lūdzu, izvairies no sejām. EXIF dati un GPS tiek noņemti tavā telefonā.",
-    f_place: "Vietas nosaukums", f_loc: "Kur tā atrodas?", f_loc_help: "Pieskaries kartei, lai novietotu atzīmi.",
-    f_year: "Atmiņas gads (aptuveni, neobligāti)",
-    f_story: "Kāpēc šī vieta tev ir svarīga?", f_story_help: "Līdz 300 rakstzīmēm.",
-    f_alt: "Apraksti foto cilvēkiem, kas to neredz", f_alt_help: "Viens īss teikums, piemēram: “Tramvajs apstājas pie dzeltenas koka mājas.”",
-    f_nick: "Tavs vārds vai segvārds (neobligāti)",
-    f_consent: "Es pats uzņēmu šo foto, piekrītu tā publiskai rādīšanai šajā galerijā un saprotu, ka tas tiek izmantots anonīmi maģistra darba pētījumā.",
-    send: "Nosūtīt pārbaudei", sending: "Sūta…",
-    thanks: "Paldies! Tava atmiņa parādīsies pēc ātras pārbaudes.",
-    err_photo: "Lūdzu, izvēlies foto.", err_place: "Lūdzu, pievieno vietas nosaukumu.", err_loc: "Lūdzu, pieskaries kartei, lai atzīmētu vietu.",
-    err_story: "Lūdzu, uzraksti īsu stāstu (līdz 300 rakstzīmēm).", err_alt: "Lūdzu, apraksti foto vienā teikumā.",
-    err_consent: "Lūdzu, apstiprini piekrišanu.", err_blocked: "Lūdzu, noņem nepiemērotus vārdus.", err_contacts: "Lūdzu, noņem tālruņa numurus vai saites.",
-    err_unsafe: "Šo foto nevar izmantot. Lūdzu, izvēlies citu.", err_big: "Foto ir pārāk liels. Mēģini citu.",
-    err_wait: "Lūdzu, uzgaidi mazliet pirms nākamās atmiņas.", err_generic: "Kaut kas nogāja greizi. Mēģini vēlreiz.",
-    report: "Ziņot", reported: "Paldies, mēs pārbaudīsim.", close: "Aizvērt",
-    by: "autors:", anon: "anonīmi", year_label: "Gads",
-    eval_h: "Kāda tev šķita šī galerija?",
-    eval_intro: "Četri ātri jautājumi. Atbildes ir anonīmas un tiek izmantotas maģistra darbā par digitālajām izstādēm un vietējo atmiņu.",
-    q_nav: "Galerijā bija viegli orientēties.",
-    q_clarity: "Struktūra un teksti bija skaidri un viegli saprotami.",
-    q_visual: "Galerija izskatījās pievilcīga.",
-    q_connect: "Cilvēku pašu stāsti lika justies tuvāk šīm vietām.",
-    q_comment: "Vēl kaut ko vēlies pateikt? (neobligāti)",
-    scale_1: "Nepiekrītu", scale_5: "Piekrītu",
-    eval_send: "Nosūtīt atsauksmi", eval_thanks: "Paldies par atsauksmi!", eval_done: "Tu jau esi nosūtījis atsauksmi. Paldies!",
-    eval_err: "Lūdzu, atbildi uz visiem četriem jautājumiem.",
-    privacy: "Anonīmi. Bez reģistrācijas. Foto tiek rādīti tikai pēc pārbaudes. Pētījums maģistra darbam, Rīgas Tehniskā universitāte.",
-    font_inc: "Lielāks teksts", font_dec: "Mazāks teksts", contrast: "Augsts kontrasts", lang: "Valoda"
-  },
-  RU: {
-    title: "Рига: место, момент",
-    tag: "Общая галерея мест Риги, которые важны тем, кто здесь живёт. Добавьте своё: одна фотография и несколько слов.",
-    nav_gallery: "Галерея", nav_add: "Добавить воспоминание", nav_eval: "Оставить отзыв",
-    view_map: "Карта", view_grid: "Сетка", loading: "Загрузка…",
-    empty: "Пока нет воспоминаний. Добавьте первое.",
-    add_h: "Добавьте своё место",
-    add_intro: "Фотографируйте место, а не людей. Расскажите, почему оно важно для вас.",
-    f_photo: "Фото места", f_photo_help: "Пожалуйста, без лиц. Данные EXIF и GPS удаляются на вашем телефоне.",
-    f_place: "Название места", f_loc: "Где это?", f_loc_help: "Нажмите на карту, чтобы поставить метку.",
-    f_year: "Год воспоминания (примерно, по желанию)",
-    f_story: "Почему это место важно для вас?", f_story_help: "До 300 символов.",
-    f_alt: "Опишите фото для тех, кто его не видит", f_alt_help: "Одно короткое предложение, например: «Трамвай останавливается у жёлтого деревянного дома».",
-    f_nick: "Ваше имя или псевдоним (по желанию)",
-    f_consent: "Я сделал(а) это фото сам(а), согласен(на) на его публичный показ в этой галерее и понимаю, что оно анонимно используется в исследовании для магистерской работы.",
-    send: "Отправить на проверку", sending: "Отправка…",
-    thanks: "Спасибо! Ваше воспоминание появится после быстрой проверки.",
-    err_photo: "Выберите фото.", err_place: "Добавьте название места.", err_loc: "Нажмите на карту, чтобы отметить место.",
-    err_story: "Напишите короткую историю (до 300 символов).", err_alt: "Опишите фото одним предложением.",
-    err_consent: "Подтвердите согласие.", err_blocked: "Уберите неподобающие слова.", err_contacts: "Уберите номера телефонов или ссылки.",
-    err_unsafe: "Это фото нельзя использовать. Выберите другое.", err_big: "Фото слишком большое. Попробуйте другое.",
-    err_wait: "Подождите немного перед следующим воспоминанием.", err_generic: "Что-то пошло не так. Попробуйте ещё раз.",
-    report: "Пожаловаться", reported: "Спасибо, мы проверим.", close: "Закрыть",
-    by: "автор:", anon: "анонимно", year_label: "Год",
-    eval_h: "Как вам эта галерея?",
-    eval_intro: "Четыре быстрых вопроса. Ответы анонимны и используются в магистерской работе о цифровых выставках и локальной памяти.",
-    q_nav: "В галерее было легко ориентироваться.",
-    q_clarity: "Структура и тексты были понятными и ясными.",
-    q_visual: "Галерея выглядела привлекательно.",
-    q_connect: "Личные истории людей сделали эти места ближе.",
-    q_comment: "Хотите что-то добавить? (по желанию)",
-    scale_1: "Не согласен", scale_5: "Согласен",
-    eval_send: "Отправить отзыв", eval_thanks: "Спасибо за отзыв!", eval_done: "Вы уже отправили отзыв. Спасибо!",
-    eval_err: "Ответьте на все четыре вопроса.",
-    privacy: "Анонимно. Без регистрации. Фото показываются только после проверки. Исследование для магистерской работы, Рижский технический университет.",
-    font_inc: "Крупнее текст", font_dec: "Мельче текст", contrast: "Высокая контрастность", lang: "Язык"
-  },
-  TR: {
-    title: "Rīga: bir yer, bir an",
-    tag: "Rīga'da yaşayanlar için önemli olan yerlerin ortak galerisi. Bir fotoğraf ve birkaç kelimeyle kendi yerini ekle.",
-    nav_gallery: "Galeri", nav_add: "Anı ekle", nav_eval: "Geri bildirim ver",
-    view_map: "Harita", view_grid: "Izgara", loading: "Yükleniyor…",
-    empty: "Henüz anı yok. İlk ekleyen sen ol.",
-    add_h: "Kendi yerini ekle",
-    add_intro: "İnsanları değil, bir yeri fotoğrafla. Senin için neden önemli olduğunu anlat.",
-    f_photo: "Yerin fotoğrafı", f_photo_help: "Lütfen yüz çekmemeye çalış. EXIF ve GPS verileri telefonunda silinir.",
-    f_place: "Yerin adı", f_loc: "Nerede?", f_loc_help: "İşaret koymak için haritaya dokun.",
-    f_year: "Anının yılı (yaklaşık, isteğe bağlı)",
-    f_story: "Bu yer senin için neden önemli?", f_story_help: "En fazla 300 karakter.",
-    f_alt: "Fotoğrafı göremeyen kişiler için tarif et", f_alt_help: "Kısa bir cümle, örneğin: “Sarı ahşap bir evin önünde duran tramvay.”",
-    f_nick: "Adın veya takma adın (isteğe bağlı)",
-    f_consent: "Bu fotoğrafı kendim çektim, bu galeride herkese açık gösterilmesini kabul ediyorum ve yüksek lisans tezi çalışmasında anonim olarak kullanıldığını biliyorum.",
-    send: "İncelemeye gönder", sending: "Gönderiliyor…",
-    thanks: "Teşekkürler! Anın kısa bir incelemeden sonra yayınlanacak.",
-    err_photo: "Lütfen bir fotoğraf seç.", err_place: "Lütfen yerin adını ekle.", err_loc: "Yeri işaretlemek için haritaya dokun.",
-    err_story: "Lütfen kısa bir hikâye yaz (en fazla 300 karakter).", err_alt: "Lütfen fotoğrafı bir cümleyle tarif et.",
-    err_consent: "Lütfen onay kutusunu işaretle.", err_blocked: "Lütfen uygunsuz kelimeleri kaldır.", err_contacts: "Lütfen telefon numarası veya bağlantıları kaldır.",
-    err_unsafe: "Bu fotoğraf kullanılamaz. Lütfen başka bir tane seç.", err_big: "Fotoğraf çok büyük. Başka bir tane dene.",
-    err_wait: "Başka bir anı göndermeden önce biraz bekle.", err_generic: "Bir şey ters gitti. Lütfen tekrar dene.",
-    report: "Bildir", reported: "Teşekkürler, kontrol edeceğiz.", close: "Kapat",
-    by: "ekleyen:", anon: "anonim", year_label: "Yıl",
-    eval_h: "Bu galeri nasıldı?",
-    eval_intro: "Dört kısa soru. Yanıtların anonim ve dijital sergiler ile yerel bellek üzerine bir yüksek lisans tezinde kullanılıyor.",
-    q_nav: "Galeride kolayca yolumu buldum.",
-    q_clarity: "Yapı ve metinler açık ve anlaşılırdı.",
-    q_visual: "Galeri görsel olarak çekiciydi.",
-    q_connect: "İnsanların kendi hikâyelerini okumak beni bu yerlere yakınlaştırdı.",
-    q_comment: "Eklemek istediğin bir şey var mı? (isteğe bağlı)",
-    scale_1: "Katılmıyorum", scale_5: "Katılıyorum",
-    eval_send: "Geri bildirimi gönder", eval_thanks: "Geri bildirimin için teşekkürler!", eval_done: "Zaten geri bildirim gönderdin. Teşekkürler!",
-    eval_err: "Lütfen dört soruyu da yanıtla.",
-    privacy: "Anonim. Üyelik yok. Fotoğraflar yalnızca incelemeden sonra gösterilir. Yüksek lisans tezi çalışması, Riga Teknik Üniversitesi.",
-    font_inc: "Yazıyı büyüt", font_dec: "Yazıyı küçült", contrast: "Yüksek kontrast", lang: "Dil"
   }
 };
