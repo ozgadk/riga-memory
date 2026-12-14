@@ -46,7 +46,7 @@ function card(m, actions) {
   const d = document.createElement("div");
   d.className = "adm";
   d.innerHTML = `<strong>${esc(m.place)}</strong> <span class="note">${m.year ? esc(m.year) + " · " : ""}${esc(m.lang)} · reports: ${m.reportCount || 0} · ${esc(m.nick || "anonymous")}</span>
-    <p>${esc(m.story)}</p><p class="note">Alt: ${esc(m.alt)}</p><img alt="${esc(m.alt)}"><div class="row2"></div>`;
+    <p>${esc(m.story)}</p><p class="note">Alt: ${esc(m.alt)}</p><p class="note">Location: ${Number(m.lat).toFixed(5)}, ${Number(m.lng).toFixed(5)} · <a href="https://www.openstreetmap.org/?mlat=${Number(m.lat)}&amp;mlon=${Number(m.lng)}#map=18/${Number(m.lat)}/${Number(m.lng)}" target="_blank" rel="noopener">open on map</a></p><img alt="${esc(m.alt)}"><div class="row2"></div>`;
   photoOf(m.id).then((src) => { if (src) d.querySelector("img").src = src; });
   const row = d.querySelector(".row2");
   for (const [label, cls, fn] of actions) {
