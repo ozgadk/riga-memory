@@ -1,8 +1,13 @@
-// UI strings (English only).
-export const LANGS = ["EN"];
+// UI strings: EN / LV. The Latvian texts should be checked by a native speaker.
+export const LANGS = ["EN", "LV"];
 
-export function pickLang() { return "EN"; }
-export const saveLang = () => {};
+export function pickLang() {
+  const saved = localStorage.getItem("rm-lang");
+  if (saved && LANGS.includes(saved)) return saved;
+  const n = (navigator.language || "en").slice(0, 2).toUpperCase();
+  return LANGS.includes(n) ? n : "EN";
+}
+export const saveLang = (l) => { try { localStorage.setItem("rm-lang", l); } catch {} };
 
 export const STRINGS = {
   EN: {
@@ -41,5 +46,42 @@ export const STRINGS = {
     eval_err: "Please answer all four questions.",
     privacy: "Anonymous. No sign-up. Photos are shown only after review. Thesis study, Riga Technical University.",
     font_inc: "Larger text", font_dec: "Smaller text", contrast: "High contrast", lang: "Language"
+  },
+  LV: {
+    title: "Rīga: vieta, brīdis",
+    tag: "Kopīga galerija ar vietām Rīgā, kas ir svarīgas tās iedzīvotājiem. Pievieno savu ar vienu foto un dažiem vārdiem.",
+    nav_gallery: "Galerija", nav_add: "Pievienot atmiņu", nav_eval: "Sniegt atsauksmi",
+    view_map: "Karte", view_grid: "Režģis", loading: "Ielādē…",
+    empty: "Atmiņu vēl nav. Esi pirmais, kas pievieno.",
+    add_h: "Pievieno savu vietu",
+    add_intro: "Fotografē vietu, nevis cilvēkus. Pastāsti, kāpēc tā tev ir svarīga.",
+    f_photo: "Vietas foto", f_photo_help: "Lūdzu, izvairies no sejām. EXIF dati un GPS tiek noņemti tavā telefonā.",
+    f_place: "Vietas nosaukums", f_loc: "Kur tā atrodas?", f_loc_help: "Pieskaries kartei, lai novietotu atzīmi.",
+    f_year: "Atmiņas gads (aptuveni, neobligāti)",
+    f_story: "Kāpēc šī vieta tev ir svarīga?", f_story_help: "Līdz 300 rakstzīmēm.",
+    f_alt: "Apraksti foto cilvēkiem, kas to neredz", f_alt_help: "Viens īss teikums, piemēram: “Tramvajs apstājas pie dzeltenas koka mājas.”",
+    f_nick: "Tavs vārds vai segvārds (neobligāti)",
+    f_consent: "Es pats uzņēmu šo foto, piekrītu tā publiskai rādīšanai šajā galerijā un saprotu, ka tas tiek izmantots anonīmi maģistra darba pētījumā.",
+    send: "Nosūtīt pārbaudei", sending: "Sūta…",
+    thanks: "Paldies! Tava atmiņa parādīsies pēc ātras pārbaudes.",
+    err_photo: "Lūdzu, izvēlies foto.", err_place: "Lūdzu, pievieno vietas nosaukumu.", err_loc: "Lūdzu, pieskaries kartei, lai atzīmētu vietu.",
+    err_story: "Lūdzu, uzraksti īsu stāstu (līdz 300 rakstzīmēm).", err_alt: "Lūdzu, apraksti foto vienā teikumā.",
+    err_consent: "Lūdzu, apstiprini piekrišanu.", err_blocked: "Lūdzu, noņem nepiemērotus vārdus.", err_contacts: "Lūdzu, noņem tālruņa numurus vai saites.",
+    err_unsafe: "Šo foto nevar izmantot. Lūdzu, izvēlies citu.", err_big: "Foto ir pārāk liels. Mēģini citu.",
+    err_wait: "Lūdzu, uzgaidi mazliet pirms nākamās atmiņas.", err_generic: "Kaut kas nogāja greizi. Mēģini vēlreiz.",
+    report: "Ziņot", reported: "Paldies, mēs pārbaudīsim.", close: "Aizvērt",
+    by: "autors:", anon: "anonīmi", year_label: "Gads",
+    eval_h: "Kāda tev šķita šī galerija?",
+    eval_intro: "Četri ātri jautājumi. Atbildes ir anonīmas un tiek izmantotas maģistra darbā par digitālajām izstādēm un vietējo atmiņu.",
+    q_nav: "Galerijā bija viegli orientēties.",
+    q_clarity: "Struktūra un teksti bija skaidri un viegli saprotami.",
+    q_visual: "Galerija izskatījās pievilcīga.",
+    q_connect: "Cilvēku pašu stāsti lika justies tuvāk šīm vietām.",
+    q_comment: "Vēl kaut ko vēlies pateikt? (neobligāti)",
+    scale_1: "Nepiekrītu", scale_5: "Piekrītu",
+    eval_send: "Nosūtīt atsauksmi", eval_thanks: "Paldies par atsauksmi!", eval_done: "Tu jau esi nosūtījis atsauksmi. Paldies!",
+    eval_err: "Lūdzu, atbildi uz visiem četriem jautājumiem.",
+    privacy: "Anonīmi. Bez reģistrācijas. Foto tiek rādīti tikai pēc pārbaudes. Pētījums maģistra darbam, Rīgas Tehniskā universitāte.",
+    font_inc: "Lielāks teksts", font_dec: "Mazāks teksts", contrast: "Augsts kontrasts", lang: "Valoda"
   }
 };
